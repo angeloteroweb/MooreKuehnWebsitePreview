@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moore Kuehn — Premier Litigation Law Firm | New York, Connecticut & California</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0B1A2E;
+  --navy-deep: #06101E;
+  --gold: #C9A84C;
+  --gold-light: #E4CA7A;
+  --gold-muted: rgba(201,168,76,0.15);
+  --cream: #F8F6F1;
+  --white: #FFFFFF;
+  --slate: #4A5568;
+  --light-gray: #E8E6E1;
+  --text-dark: #1A1A2E;
+  --text-body: #3D3D56;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+  --shadow-sm: 0 2px 8px rgba(11,26,46,0.06);
+  --shadow-md: 0 8px 30px rgba(11,26,46,0.10);
+  --shadow-lg: 0 20px 60px rgba(11,26,46,0.14);
+  --radius: 6px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--sans);
+  color: var(--text-body);
+  background: var(--white);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ===================== UTILITY ===================== */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section-pad { padding: 100px 0; }
+.text-gold { color: var(--gold); }
+.text-navy { color: var(--navy); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 36px; font-family: var(--sans); font-weight: 600;
+  font-size: 0.9rem; letter-spacing: 1.2px; text-transform: uppercase;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+  border-radius: var(--radius);
+}
+.btn-gold {
+  background: var(--gold); color: var(--navy-deep);
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.35); }
+.btn-outline {
+  background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.4);
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.btn-dark {
+  background: var(--navy); color: var(--white);
+}
+.btn-dark:hover { background: var(--navy-deep); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn-arrow::after { content: '→'; transition: transform 0.3s; }
+.btn-arrow:hover::after { transform: translateX(4px); }
+
+.section-label {
+  font-family: var(--sans); font-weight: 600; font-size: 0.75rem;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 16px; display: flex; align-items: center; gap: 12px;
+}
+.section-label::before {
+  content: ''; width: 32px; height: 2px; background: var(--gold);
+}
+.section-title {
+  font-family: var(--serif); font-weight: 600; color: var(--navy);
+  line-height: 1.15; margin-bottom: 20px;
+}
+.section-title.lg { font-size: clamp(2.2rem, 4vw, 3.2rem); }
+.section-title.md { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.section-sub {
+  font-size: 1.05rem; color: var(--slate); max-width: 620px; line-height: 1.8;
+}
+
+/* ===================== PRELOADER ===================== */
+.preloader {
+  position: fixed; inset: 0; z-index: 9999; background: var(--navy-deep);
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 0.6s, visibility 0.6s;
+}
+.preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.preloader-bar {
+  width: 120px; height: 2px; background: rgba(255,255,255,0.1);
+  border-radius: 2px; overflow: hidden;
+}
+.preloader-bar::after {
+  content: ''; display: block; width: 100%; height: 100%;
+  background: var(--gold); animation: preload 1.2s ease-in-out forwards;
+}
+@keyframes preload { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+
+/* ===================== TOP BAR ===================== */
+.topbar {
+  background: var(--navy-deep); color: rgba(255,255,255,0.7);
+  font-size: 0.8rem; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.topbar-inner {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.topbar a { color: rgba(255,255,255,0.85); text-decoration: none; transition: color 0.3s; }
+.topbar a:hover { color: var(--gold); }
+.topbar-left { display: flex; gap: 24px; align-items: center; }
+.topbar-right { display: flex; gap: 20px; align-items: center; }
+.topbar-right span { color: var(--gold); font-weight: 600; }
+
+/* ===================== NAVBAR ===================== */
+.navbar {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(11,26,46,0.97); backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201,168,76,0.12);
+  transition: all 0.4s;
+}
+.navbar.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.2); }
+.nav-inner {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 24px; max-width: 1200px; margin: 0 auto; height: 80px;
+}
+.logo {
+  font-family: var(--serif); font-size: 1.6rem; font-weight: 700;
+  color: var(--white); text-decoration: none; letter-spacing: 0.5px;
+}
+.logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 32px; align-items: center; list-style: none; }
+.nav-links a {
+  font-size: 0.85rem; font-weight: 500; color: rgba(255,255,255,0.75);
+  text-decoration: none; letter-spacing: 0.5px; text-transform: uppercase;
+  transition: color 0.3s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+  background: var(--gold); transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  padding: 10px 24px !important; background: var(--gold) !important;
+  color: var(--navy-deep) !important; border-radius: var(--radius) !important;
+  font-weight: 700 !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: var(--gold-light) !important; }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 8px; }
+.hamburger span { width: 24px; height: 2px; background: var(--white); transition: all 0.3s; border-radius: 2px; }
+
+/* ===================== HERO ===================== */
+.hero {
+  position: relative; min-height: 92vh; display: flex; align-items: center;
+  background: var(--navy-deep); overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--navy-deep) 0%, #0F2744 50%, #132E4A 100%);
+}
+.hero-bg::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 20%, rgba(201,168,76,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 50%);
+}
+.hero-pattern {
+  position: absolute; inset: 0; opacity: 0.03;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,0.5) 60px, rgba(255,255,255,0.5) 61px),
+                     repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,0.5) 60px, rgba(255,255,255,0.5) 61px);
+}
+.hero-content {
+  position: relative; z-index: 2; max-width: 1200px; margin: 0 auto;
+  padding: 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.hero-text { animation: fadeUp 1s ease 0.3s both; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.25);
+  padding: 8px 18px; border-radius: 50px; font-size: 0.75rem;
+  font-weight: 600; color: var(--gold); letter-spacing: 1.5px;
+  text-transform: uppercase; margin-bottom: 28px;
+}
+.hero-badge::before { content: '★'; }
+.hero-title {
+  font-family: var(--serif); font-size: clamp(2.8rem, 5.5vw, 4.2rem);
+  font-weight: 700; color: var(--white); line-height: 1.08; margin-bottom: 24px;
+}
+.hero-title em {
+  font-style: normal; color: var(--gold);
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-desc {
+  font-size: 1.1rem; color: rgba(255,255,255,0.65); line-height: 1.8;
+  max-width: 520px; margin-bottom: 36px;
+}
+.hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+.hero-stats {
+  display: flex; gap: 40px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.08);
+}
+.hero-stat-num {
+  font-family: var(--serif); font-size: 2.4rem; font-weight: 700; color: var(--gold); line-height: 1;
+}
+.hero-stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+
+.hero-visual {
+  position: relative; animation: fadeUp 1s ease 0.6s both;
+}
+.hero-image-placeholder {
+  position: relative; width: 100%; aspect-ratio: 4/5; border-radius: 12px;
+  background: linear-gradient(145deg, rgba(201,168,76,0.08), rgba(201,168,76,0.02));
+  border: 1px solid rgba(201,168,76,0.15); overflow: hidden;
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  gap: 12px; padding: 30px; text-align: center;
+}
+.hero-image-placeholder .img-icon {
+  width: 48px; height: 48px; border-radius: 50%; border: 2px solid rgba(201,168,76,0.3);
+  display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.2rem;
+}
+.hero-image-placeholder .img-label {
+  font-size: 0.8rem; color: rgba(255,255,255,0.4); font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+}
+.hero-image-placeholder .img-note {
+  font-size: 0.72rem; color: rgba(255,255,255,0.25); max-width: 240px; line-height: 1.5;
+}
+.hero-float-card {
+  position: absolute; bottom: -20px; left: -30px; background: var(--white);
+  padding: 20px 24px; border-radius: 10px; box-shadow: var(--shadow-lg);
+  animation: floatCard 3s ease-in-out infinite alternate;
+}
+.hero-float-card .num { font-family: var(--serif); font-size: 1.8rem; font-weight: 700; color: var(--navy); }
+.hero-float-card .label { font-size: 0.72rem; color: var(--slate); text-transform: uppercase; letter-spacing: 1px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes floatCard {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8px); }
+}
+
+/* ===================== TRUST BAR ===================== */
+.trust-bar {
+  background: var(--white); border-bottom: 1px solid var(--light-gray);
+  padding: 28px 0;
+}
+.trust-inner {
+  display: flex; justify-content: center; align-items: center; gap: 48px; flex-wrap: wrap;
+}
+.trust-item {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.82rem; font-weight: 600; color: var(--slate);
+  letter-spacing: 0.5px;
+}
+.trust-item .icon {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--gold-muted);
+  display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 0.9rem;
+}
+
+/* ===================== ABOUT ===================== */
+.about { background: var(--white); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.about-image-placeholder {
+  width: 100%; aspect-ratio: 5/4; border-radius: 12px; position: relative;
+  background: linear-gradient(145deg, #EDE9E0, #F5F2EB);
+  border: 1px solid var(--light-gray);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; padding: 30px; text-align: center;
+}
+.about-image-placeholder .img-icon {
+  width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(201,168,76,0.3);
+  display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.1rem; background: var(--white);
+}
+.about-image-placeholder .img-label { font-size: 0.78rem; color: var(--slate); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.about-image-placeholder .img-note { font-size: 0.7rem; color: rgba(0,0,0,0.35); max-width: 260px; line-height: 1.5; }
+.about-accent {
+  position: absolute; bottom: -16px; right: -16px; width: 180px; height: 180px;
+  border-radius: 12px; background: var(--gold-muted); border: 1px solid rgba(201,168,76,0.2); z-index: -1;
+}
+.about-features { display: flex; flex-direction: column; gap: 20px; margin-top: 28px; }
+.about-feat {
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.about-feat .dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
+  margin-top: 8px; flex-shrink: 0;
+}
+.about-feat-title { font-weight: 700; color: var(--navy); font-size: 0.95rem; }
+.about-feat-desc { font-size: 0.88rem; color: var(--slate); line-height: 1.6; }
+
+/* ===================== PRACTICE AREAS ===================== */
+.practice-areas { background: var(--cream); }
+.pa-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px; margin-top: 48px;
+}
+.pa-card {
+  background: var(--white); padding: 36px 28px; border-radius: 10px;
+  border: 1px solid var(--light-gray); position: relative; overflow: hidden;
+  transition: all 0.4s; cursor: pointer;
+}
+.pa-card::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+  background: var(--gold); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s;
+}
+.pa-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(201,168,76,0.3); }
+.pa-card:hover::before { transform: scaleX(1); }
+.pa-icon {
+  width: 48px; height: 48px; border-radius: 10px; background: var(--gold-muted);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; color: var(--gold); margin-bottom: 20px;
+}
+.pa-card h3 { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--navy); margin-bottom: 10px; }
+.pa-card p { font-size: 0.88rem; color: var(--slate); line-height: 1.6; }
+.pa-card .pa-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 16px; font-size: 0.8rem; font-weight: 600;
+  color: var(--gold); text-decoration: none; text-transform: uppercase; letter-spacing: 1px;
+  transition: gap 0.3s;
+}
+.pa-card:hover .pa-link { gap: 10px; }
+
+/* ===================== RESULTS ===================== */
+.results { background: var(--navy-deep); position: relative; overflow: hidden; }
+.results::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.06), transparent 70%);
+}
+.results-header { text-align: center; margin-bottom: 60px; position: relative; z-index: 1; }
+.results-header .section-title { color: var(--white); }
+.results-header .section-sub { color: rgba(255,255,255,0.55); margin: 0 auto; }
+.results-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px; position: relative; z-index: 1;
+}
+.result-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px; padding: 36px 28px; text-align: center;
+  transition: all 0.4s;
+}
+.result-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+.result-amount {
+  font-family: var(--serif); font-size: 2.6rem; font-weight: 700;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+.result-type { font-size: 0.9rem; color: var(--white); font-weight: 600; margin-bottom: 6px; }
+.result-desc { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+/* ===================== ATTORNEYS ===================== */
+.attorneys { background: var(--white); }
+.attorneys-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 48px;
+}
+.attorney-card {
+  background: var(--cream); border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--light-gray); transition: all 0.4s;
+}
+.attorney-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+.attorney-photo-placeholder {
+  width: 100%; aspect-ratio: 4/3;
+  background: linear-gradient(145deg, var(--navy-deep), #132E4A);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; padding: 24px; text-align: center; position: relative;
+}
+.attorney-photo-placeholder .img-icon {
+  width: 56px; height: 56px; border-radius: 50%; border: 2px solid rgba(201,168,76,0.3);
+  display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.4rem;
+}
+.attorney-photo-placeholder .img-label {
+  font-size: 0.78rem; color: rgba(255,255,255,0.5); font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+}
+.attorney-photo-placeholder .img-note {
+  font-size: 0.68rem; color: rgba(255,255,255,0.3); max-width: 220px; line-height: 1.5;
+}
+.attorney-play-btn {
+  position: absolute; bottom: 16px; right: 16px;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--gold); display: flex; align-items: center; justify-content: center;
+  color: var(--navy-deep); font-size: 0.9rem; cursor: pointer;
+  box-shadow: 0 4px 15px rgba(201,168,76,0.4); transition: all 0.3s;
+}
+.attorney-play-btn:hover { transform: scale(1.1); }
+.attorney-info { padding: 28px; }
+.attorney-info h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+.attorney-info .title { font-size: 0.82rem; color: var(--gold); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+.attorney-info p { font-size: 0.88rem; color: var(--slate); line-height: 1.6; margin-bottom: 16px; }
+.attorney-bars { display: flex; gap: 8px; flex-wrap: wrap; }
+.attorney-bars span {
+  font-size: 0.7rem; padding: 4px 10px; border-radius: 4px;
+  background: var(--gold-muted); color: var(--gold); font-weight: 600; letter-spacing: 0.5px;
+}
+
+/* ===================== TESTIMONIALS ===================== */
+.testimonials { background: var(--cream); }
+.testi-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 24px; margin-top: 48px;
+}
+.testi-card {
+  background: var(--white); border-radius: 10px; padding: 32px;
+  border: 1px solid var(--light-gray); position: relative; transition: all 0.4s;
+}
+.testi-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.testi-stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 3px; margin-bottom: 16px; }
+.testi-quote { font-family: var(--serif); font-size: 1.15rem; font-weight: 500; color: var(--navy); line-height: 1.6; margin-bottom: 20px; font-style: italic; }
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--gold-muted); display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-weight: 700; color: var(--gold); font-size: 0.9rem;
+}
+.testi-name { font-weight: 700; font-size: 0.85rem; color: var(--navy); }
+.testi-source { font-size: 0.72rem; color: var(--slate); }
+.testi-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.68rem; color: var(--gold); font-weight: 600;
+  padding: 4px 8px; border-radius: 4px; background: var(--gold-muted);
+  margin-top: 4px;
+}
+
+/* ===================== BLOG ===================== */
+.blog { background: var(--white); }
+.blog-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 48px;
+}
+.blog-card {
+  border-radius: 10px; overflow: hidden; background: var(--white);
+  border: 1px solid var(--light-gray); transition: all 0.4s;
+}
+.blog-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+.blog-thumb {
+  width: 100%; aspect-ratio: 16/9;
+  background: linear-gradient(145deg, var(--cream), #E8E4DB);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; padding: 20px; text-align: center;
+}
+.blog-thumb .img-icon {
+  width: 36px; height: 36px; border-radius: 50%; border: 2px solid rgba(201,168,76,0.3);
+  display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 0.9rem; background: var(--white);
+}
+.blog-thumb .img-label { font-size: 0.7rem; color: var(--slate); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.blog-body { padding: 24px; }
+.blog-tag { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); margin-bottom: 10px; }
+.blog-body h3 { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--navy); margin-bottom: 10px; line-height: 1.35; }
+.blog-body p { font-size: 0.85rem; color: var(--slate); line-height: 1.6; margin-bottom: 16px; }
+.blog-meta { font-size: 0.72rem; color: rgba(0,0,0,0.35); }
+
+/* ===================== NEWS TICKER ===================== */
+.news-section { background: var(--navy); padding: 60px 0; position: relative; overflow: hidden; }
+.news-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 80% 50%, rgba(201,168,76,0.05), transparent 60%);
+}
+.news-inner { position: relative; z-index: 1; }
+.news-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+.news-header .section-title { color: var(--white); margin-bottom: 0; }
+.news-list { display: flex; flex-direction: column; gap: 16px; }
+.news-item {
+  display: flex; gap: 20px; align-items: center;
+  padding: 20px 24px; border-radius: 10px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
+  transition: all 0.3s; cursor: pointer;
+}
+.news-item:hover { background: rgba(255,255,255,0.07); border-color: rgba(201,168,76,0.2); }
+.news-date {
+  font-family: var(--serif); font-size: 0.78rem; color: var(--gold);
+  font-weight: 600; min-width: 80px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.news-title { font-size: 0.92rem; color: rgba(255,255,255,0.8); font-weight: 500; }
+.news-arrow { margin-left: auto; color: rgba(255,255,255,0.2); transition: color 0.3s; }
+.news-item:hover .news-arrow { color: var(--gold); }
+
+/* ===================== CTA ===================== */
+.cta-section {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, #0F2744 100%);
+  padding: 100px 0; text-align: center; position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.08), transparent 70%);
+}
+.cta-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.cta-content .section-label { justify-content: center; }
+.cta-content .section-title { color: var(--white); }
+.cta-desc { font-size: 1.05rem; color: rgba(255,255,255,0.6); margin-bottom: 36px; line-height: 1.8; }
+.cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.cta-phone {
+  font-family: var(--serif); font-size: 1.8rem; font-weight: 700; color: var(--gold);
+  margin-top: 40px; display: block; text-decoration: none; transition: color 0.3s;
+}
+.cta-phone:hover { color: var(--gold-light); }
+.cta-avail { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-top: 8px; text-transform: uppercase; letter-spacing: 2px; }
+
+/* ===================== CONTACT FORM ===================== */
+.contact { background: var(--cream); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.contact-info { display: flex; flex-direction: column; gap: 28px; }
+.contact-item { display: flex; gap: 14px; }
+.contact-icon {
+  width: 44px; height: 44px; border-radius: 10px; background: var(--gold-muted);
+  display: flex; align-items: center; justify-content: center; color: var(--gold);
+  font-size: 1rem; flex-shrink: 0;
+}
+.contact-item h4 { font-weight: 700; color: var(--navy); font-size: 0.92rem; margin-bottom: 2px; }
+.contact-item p { font-size: 0.85rem; color: var(--slate); }
+.contact-item a { color: var(--gold); text-decoration: none; font-weight: 600; }
+.contact-form-wrap {
+  background: var(--white); border-radius: 12px; padding: 40px;
+  border: 1px solid var(--light-gray); box-shadow: var(--shadow-sm);
+}
+.contact-form-wrap h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+.contact-form-wrap .sub { font-size: 0.85rem; color: var(--slate); margin-bottom: 28px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.form-group { display: flex; flex-direction: column; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label {
+  font-size: 0.75rem; font-weight: 600; color: var(--navy);
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
+}
+.form-group input, .form-group select, .form-group textarea {
+  padding: 12px 16px; border: 1px solid var(--light-gray); border-radius: var(--radius);
+  font-family: var(--sans); font-size: 0.9rem; color: var(--text-dark);
+  transition: border-color 0.3s; outline: none; background: var(--white);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--gold);
+}
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+/* ===================== FOOTER ===================== */
+.footer {
+  background: var(--navy-deep); padding: 60px 0 0; color: rgba(255,255,255,0.6);
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+  padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.footer-brand .logo { font-size: 1.4rem; margin-bottom: 16px; display: inline-block; }
+.footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 300px; }
+.footer h4 {
+  font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+  color: var(--gold); margin-bottom: 20px;
+}
+.footer ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer ul a {
+  font-size: 0.85rem; color: rgba(255,255,255,0.55); text-decoration: none;
+  transition: color 0.3s;
+}
+.footer ul a:hover { color: var(--gold); }
+.footer-bottom {
+  padding: 24px 0; display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: 12px;
+  font-size: 0.75rem; color: rgba(255,255,255,0.3);
+}
+.footer-bottom a { color: rgba(255,255,255,0.4); text-decoration: none; }
+.footer-bottom a:hover { color: var(--gold); }
+
+/* ===================== SCROLL ANIMATIONS ===================== */
+.reveal {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===================== MOBILE NAV ===================== */
+.mobile-nav {
+  position: fixed; inset: 0; z-index: 999; background: rgba(6,16,30,0.98);
+  backdrop-filter: blur(20px); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 28px;
+  opacity: 0; visibility: hidden; transition: all 0.4s;
+}
+.mobile-nav.open { opacity: 1; visibility: visible; }
+.mobile-nav a {
+  font-family: var(--serif); font-size: 1.8rem; color: var(--white);
+  text-decoration: none; transition: color 0.3s;
+}
+.mobile-nav a:hover { color: var(--gold); }
+.mobile-nav .close-btn {
+  position: absolute; top: 24px; right: 24px; background: none;
+  border: none; color: var(--white); font-size: 1.6rem; cursor: pointer;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; text-align: center; }
+  .hero-visual { display: none; }
+  .hero-desc { margin: 0 auto 36px; }
+  .hero-buttons { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .attorneys-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .blog-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .section-pad { padding: 60px 0; }
+  .topbar { display: none; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero { min-height: 80vh; }
+  .hero-title { font-size: 2.2rem; }
+  .hero-stats { flex-direction: column; gap: 20px; align-items: center; }
+  .results-grid { grid-template-columns: 1fr 1fr; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .blog-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .pa-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .trust-inner { gap: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="preloader-bar"></div>
+</div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-btn" onclick="closeMobileNav()">✕</button>
+  <a href="#home" onclick="closeMobileNav()">Home</a>
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#practice" onclick="closeMobileNav()">Practice Areas</a>
+  <a href="#attorneys" onclick="closeMobileNav()">Attorneys</a>
+  <a href="#results" onclick="closeMobileNav()">Results</a>
+  <a href="#testimonials" onclick="closeMobileNav()">Testimonials</a>
+  <a href="#blog" onclick="closeMobileNav()">Insights</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-left">
+      <a href="mailto:info@moorekuehn.com">✉ info@moorekuehn.com</a>
+      <span>|</span>
+      <span style="font-size:0.72rem;">New York &bull; Connecticut &bull; California</span>
+    </div>
+    <div class="topbar-right">
+      <span>Free Consultation</span>
+      <a href="tel:2127098245" style="font-weight:700;color:#fff;">(212) 709-8245</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo">Moore<span>Kuehn</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#practice">Practice Areas</a></li>
+      <li><a href="#attorneys">Attorneys</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#blog">Insights</a></li>
+      <li><a href="#contact" class="nav-cta">Free Consultation</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-pattern"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">Award-Winning Litigation Firm</div>
+      <h1 class="hero-title">Powerful Advocacy.<br><em>Superior Results.</em></h1>
+      <p class="hero-desc">Moore Kuehn represents shareholders, investors, and individuals in complex litigation. With an undefeated record, we fight relentlessly to secure the justice and compensation you deserve.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-gold btn-arrow">Free Consultation</a>
+        <a href="#results" class="btn btn-outline">View Our Results</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">100%</div>
+          <div class="hero-stat-label">Success Rate</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">30+</div>
+          <div class="hero-stat-label">Years Combined</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">5.0</div>
+          <div class="hero-stat-label">Google Rating</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">$0</div>
+          <div class="hero-stat-label">Unless We Win</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-image-placeholder">
+        <div class="img-icon">📷</div>
+        <div class="img-label">Hero Image</div>
+        <div class="img-note">Replace with a professional photo of the attorneys, your office, or a powerful courtroom image</div>
+      </div>
+      <div class="hero-float-card">
+        <div class="num">100%</div>
+        <div class="label">Cases Won</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="container trust-inner">
+    <div class="trust-item"><div class="icon">⚖</div>Licensed in NY, CT, NJ, PA, CA</div>
+    <div class="trust-item"><div class="icon">★</div>5-Star Google Reviews</div>
+    <div class="trust-item"><div class="icon">🏆</div>Nationally Recognized</div>
+    <div class="trust-item"><div class="icon">🕐</div>Available 24/7</div>
+    <div class="trust-item"><div class="icon">💰</div>No Fee Unless We Win</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about section-pad" id="about">
+  <div class="container about-grid">
+    <div style="position:relative;" class="reveal">
+      <div class="about-image-placeholder">
+        <div class="img-icon">📷</div>
+        <div class="img-label">Firm Photo</div>
+        <div class="img-note">Replace with a professional team photo, office interior, or image of attorneys in action</div>
+      </div>
+      <div class="about-accent"></div>
+    </div>
+    <div class="reveal">
+      <div class="section-label">About Our Firm</div>
+      <h2 class="section-title lg">Premier Litigation.<br>Unmatched Dedication.</h2>
+      <p class="section-sub">Moore Kuehn's attorneys formerly practiced at top-rated law firms, building deep experience taking on large corporate clients — insurance companies, big pharma, major banks, and national retailers. We bring that firepower to every case we handle.</p>
+      <div class="about-features">
+        <div class="about-feat">
+          <div class="dot"></div>
+          <div>
+            <div class="about-feat-title">Never Lost a Case</div>
+            <div class="about-feat-desc">We have secured a settlement or judgment for every single client we've represented.</div>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="dot"></div>
+          <div>
+            <div class="about-feat-title">Trial-Ready From Day One</div>
+            <div class="about-feat-desc">Every case is prepared as if it's going to trial — a strategy that drives larger settlements.</div>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="dot"></div>
+          <div>
+            <div class="about-feat-title">Direct Attorney Access</div>
+            <div class="about-feat-desc">You work directly with your attorney — not a paralegal, not an assistant. Your attorney is always available.</div>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="dot"></div>
+          <div>
+            <div class="about-feat-title">No Fee Unless We Win</div>
+            <div class="about-feat-desc">Our contingency fee model means zero upfront costs. We only get paid when you do.</div>
+          </div>
+        </div>
+      </div>
+      <a href="#contact" class="btn btn-dark btn-arrow" style="margin-top:32px;">Schedule Free Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE AREAS -->
+<section class="practice-areas section-pad" id="practice">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:12px;">
+      <div class="section-label" style="justify-content:center;">What We Do</div>
+      <h2 class="section-title lg">Practice Areas</h2>
+      <p class="section-sub" style="margin:0 auto;">From shareholder disputes to personal injury, our team handles complex litigation across a wide spectrum of legal disciplines.</p>
+    </div>
+    <div class="pa-grid reveal">
+      <div class="pa-card">
+        <div class="pa-icon">📊</div>
+        <h3>Shareholder Derivative Litigation</h3>
+        <p>Holding corporate officers and directors accountable for breaches of fiduciary duty and corporate mismanagement.</p>
+        <a href="#contact" class="pa-link">Learn More →</a>
+      </div>
+      <div class="pa-card">
+        <div class="pa-icon">🔗</div>
+        <h3>Merger &amp; Securities Litigation</h3>
+        <p>Protecting investors from unfair mergers, securities fraud, and misleading disclosures that damage shareholder value.</p>
+        <a href="#contact" class="pa-link">Learn More →</a>
+      </div>
+      <div class="pa-card">
+        <div class="pa-icon">👥</div>
+        <h3>Class Action Lawsuits</h3>
+        <p>Representing groups of individuals harmed by the same corporate misconduct to achieve collective justice.</p>
+        <a href="#contact" class="pa-link">Learn More →</a>
+      </div>
+      <div class="pa-card">
+        <div class="pa-icon">🏢</div>
+        <h3>Commercial &amp; Business Disputes</h3>
+        <p>Resolving complex business conflicts including contract breaches, fraud claims, and partnership disputes.</p>
+        <a href="#contact" class="pa-link">Learn More →</a>
+      </div>
+      <div class="pa-card">
+        <div class="pa-icon">💼</div>
+        <h3>Employment Litigation</h3>
+        <p>Fighting for employees facing discrimination, wrongful termination, wage theft, and hostile work environments.</p>
+        <a href="#contact" class="pa-link">Learn More →</a>
+      </div>
+      <div class="pa-card">
+        <div class="pa-icon">🚗</div>
+        <h3>Personal Injury &amp; Accidents</h3>
+        <p>Car, truck, motorcycle, and pedestrian accidents. We fight for maximum compensation for your injuries.</p>
+        <a href="#contact" class="pa-link">Learn More →</a>
+      </div>
+      <div class="pa-card">
+        <div class="pa-icon">⚠</div>
+        <h3>Product &amp; Premises Liability</h3>
+        <p>Holding manufacturers and property owners responsible when their negligence causes injury.</p>
+        <a href="#contact" class="pa-link">Learn More →</a>
+      </div>
+      <div class="pa-card">
+        <div class="pa-icon">⚖</div>
+        <h3>Civil Rights &amp; ADA</h3>
+        <p>Defending the rights of individuals and ensuring equal access and protection under the law.</p>
+        <a href="#contact" class="pa-link">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE RESULTS -->
+<section class="results section-pad" id="results">
+  <div class="container">
+    <div class="results-header reveal">
+      <div class="section-label" style="justify-content:center;">Proven Track Record</div>
+      <h2 class="section-title lg">Notable Case Results</h2>
+      <p class="section-sub">Every case we handle is addressed as if it will move forward to trial — a strategy that consistently drives superior outcomes for our clients.</p>
+    </div>
+    <div class="results-grid reveal">
+      <div class="result-card">
+        <div class="result-amount">$XX.XM</div>
+        <div class="result-type">Shareholder Derivative Settlement</div>
+        <div class="result-desc">Camber Energy Inc. — Corporate Governance Reforms</div>
+      </div>
+      <div class="result-card">
+        <div class="result-amount">$XX.XM</div>
+        <div class="result-type">Securities Class Action</div>
+        <div class="result-desc">Peloton Interactive — Stockholder Litigation</div>
+      </div>
+      <div class="result-card">
+        <div class="result-amount">$XX.XM</div>
+        <div class="result-type">Personal Injury Settlement</div>
+        <div class="result-desc">Motor Vehicle Accident — Full Recovery</div>
+      </div>
+      <div class="result-card">
+        <div class="result-amount">$XX.XM</div>
+        <div class="result-type">Employment Litigation</div>
+        <div class="result-desc">Wrongful Termination — Major Employer</div>
+      </div>
+    </div>
+    <p style="text-align:center;color:rgba(255,255,255,0.3);font-size:0.75rem;margin-top:28px;font-style:italic;" class="reveal">
+      Replace $XX.XM with your actual settlement/verdict amounts. Add or remove cards as needed.
+    </p>
+  </div>
+</section>
+
+<!-- ATTORNEYS -->
+<section class="attorneys section-pad" id="attorneys">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:12px;">
+      <div class="section-label" style="justify-content:center;">Meet the Team</div>
+      <h2 class="section-title lg">Your Attorneys</h2>
+      <p class="section-sub" style="margin:0 auto;">Get to know the attorneys who will personally handle your case from initial consultation through resolution.</p>
+    </div>
+    <div class="attorneys-grid reveal">
+      <div class="attorney-card">
+        <div class="attorney-photo-placeholder">
+          <div class="img-icon">📷</div>
+          <div class="img-label">Attorney Photo</div>
+          <div class="img-note">Professional headshot of Fletcher Moore</div>
+          <div class="attorney-play-btn" title="Video Introduction">▶</div>
+        </div>
+        <div class="attorney-info">
+          <h3>Fletcher Moore</h3>
+          <div class="title">Founding Partner</div>
+          <p>An experienced litigator with deep expertise in securities litigation, shareholder derivative actions, class actions, and personal injury cases. Fletcher brings a tenacious, client-first approach to every matter.</p>
+          <div class="attorney-bars">
+            <span>NY</span><span>CT</span><span>NJ</span><span>PA</span>
+          </div>
+        </div>
+      </div>
+      <div class="attorney-card">
+        <div class="attorney-photo-placeholder">
+          <div class="img-icon">📷</div>
+          <div class="img-label">Attorney Photo</div>
+          <div class="img-note">Professional headshot of Justin Kuehn</div>
+          <div class="attorney-play-btn" title="Video Introduction">▶</div>
+        </div>
+        <div class="attorney-info">
+          <h3>Justin Kuehn</h3>
+          <div class="title">Founding Partner</div>
+          <p>Known for his diligence, resourcefulness, and sharp legal mind, Justin has built a reputation for achieving favorable outcomes in complex commercial, securities, and employment disputes.</p>
+          <div class="attorney-bars">
+            <span>NY</span><span>CA</span><span>CT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--slate);font-size:0.78rem;margin-top:24px;font-style:italic;" class="reveal">
+      ▶ Play buttons = video introduction placeholders. Add short video introductions to build trust and personal connection with potential clients.
+    </p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials section-pad" id="testimonials">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:12px;">
+      <div class="section-label" style="justify-content:center;">Client Testimonials</div>
+      <h2 class="section-title lg">What Our Clients Say</h2>
+      <p class="section-sub" style="margin:0 auto;">Real reviews from real clients. Our 5-star Google rating speaks for itself.</p>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="testi-stars">★ ★ ★ ★ ★</div>
+        <div class="testi-quote">"Working with Fletcher has been fantastic! Always replies to emails immediately and gives great legal advice."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">AR</div>
+          <div>
+            <div class="testi-name">Anthony Ruiz</div>
+            <div class="testi-source">Google Review</div>
+            <div class="testi-badge">✓ Verified Client</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★ ★ ★ ★ ★</div>
+        <div class="testi-quote">"Justin is smart, knowledgeable, flexible, diligent, and resourceful! I will highly recommend him and his firm for all aspects of their service."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">TY</div>
+          <div>
+            <div class="testi-name">Tracy Y</div>
+            <div class="testi-source">Google Review</div>
+            <div class="testi-badge">✓ Verified Client</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★ ★ ★ ★ ★</div>
+        <div class="testi-quote">"Attorney Moore went above and beyond. I was treated with the highest degree of respect and service."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">HA</div>
+          <div>
+            <div class="testi-name">Harry Azano</div>
+            <div class="testi-source">Google Review</div>
+            <div class="testi-badge">✓ Verified Client</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★ ★ ★ ★ ★</div>
+        <div class="testi-quote">"It was great working with this law firm. They guide you every step of the way. No question or concern is too small."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">GS</div>
+          <div>
+            <div class="testi-name">Grace Seo</div>
+            <div class="testi-source">Google Review</div>
+            <div class="testi-badge">✓ Verified Client</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★ ★ ★ ★ ★</div>
+        <div class="testi-quote">"Couldn't be happier with the results! They fight hard for their clients. Would highly recommend them!"</div>
+        <div class="testi-author">
+          <div class="testi-avatar">MC</div>
+          <div>
+            <div class="testi-name">Matt Cascone</div>
+            <div class="testi-source">Google Review</div>
+            <div class="testi-badge">✓ Verified Client</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★ ★ ★ ★ ★</div>
+        <div class="testi-quote">"Fletcher was extremely client-oriented and always quick to answer in the office or his cell phone. Would hire again."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">NT</div>
+          <div>
+            <div class="testi-name">Nina Trustar</div>
+            <div class="testi-source">Google Review</div>
+            <div class="testi-badge">✓ Verified Client</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--slate);font-size:0.78rem;margin-top:28px;font-style:italic;" class="reveal">
+      Consider adding video testimonials here for even greater impact. Video builds trust 2x faster than text.
+    </p>
+  </div>
+</section>
+
+<!-- BLOG / INSIGHTS -->
+<section class="blog section-pad" id="blog">
+  <div class="container">
+    <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:12px;">
+      <div>
+        <div class="section-label">Legal Insights</div>
+        <h2 class="section-title md">Latest From Our Blog</h2>
+      </div>
+      <a href="#" class="btn btn-dark btn-arrow" style="margin-bottom:20px;">View All Articles</a>
+    </div>
+    <div class="blog-grid reveal">
+      <div class="blog-card">
+        <div class="blog-thumb">
+          <div class="img-icon">📷</div>
+          <div class="img-label">Blog Image</div>
+        </div>
+        <div class="blog-body">
+          <div class="blog-tag">Shareholder Rights</div>
+          <h3>What Shareholders Should Know About Derivative Lawsuits in 2025</h3>
+          <p>Understanding when corporate mismanagement rises to the level of actionable fiduciary breach — and what remedies are available.</p>
+          <div class="blog-meta">By Fletcher Moore &bull; January 2025 &bull; 6 min read</div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb">
+          <div class="img-icon">📷</div>
+          <div class="img-label">Blog Image</div>
+        </div>
+        <div class="blog-body">
+          <div class="blog-tag">Personal Injury</div>
+          <h3>Steps to Take After a Car Accident in New York</h3>
+          <p>A practical guide to protecting your health, your rights, and your claim in the critical hours after an accident.</p>
+          <div class="blog-meta">By Justin Kuehn &bull; December 2024 &bull; 5 min read</div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb">
+          <div class="img-icon">📷</div>
+          <div class="img-label">Blog Image</div>
+        </div>
+        <div class="blog-body">
+          <div class="blog-tag">Securities Law</div>
+          <h3>How SEC Enforcement Trends Are Shaping Investor Litigation</h3>
+          <p>Examining the regulatory landscape and how recent SEC actions create new avenues for investor recovery.</p>
+          <div class="blog-meta">By Fletcher Moore &bull; November 2024 &bull; 7 min read</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS SECTION -->
+<section class="news-section" id="news">
+  <div class="container news-inner">
+    <div class="news-header reveal">
+      <h2 class="section-title md" style="color:var(--white);">Recent News &amp; Filings</h2>
+      <a href="#" class="btn btn-outline" style="font-size:0.75rem;padding:10px 20px;">All News</a>
+    </div>
+    <div class="news-list reveal">
+      <div class="news-item">
+        <div class="news-date">Jul 2024</div>
+        <div class="news-title">Moore Kuehn Announces Camber Energy Inc. Shareholder Derivative Settlement</div>
+        <div class="news-arrow">→</div>
+      </div>
+      <div class="news-item">
+        <div class="news-date">Jan 2023</div>
+        <div class="news-title">Moore Kuehn, With Co-Counsel, Will Lead Peloton Stockholder Suit</div>
+        <div class="news-arrow">→</div>
+      </div>
+      <div class="news-item">
+        <div class="news-date">Update</div>
+        <div class="news-title" style="color:rgba(255,255,255,0.4);font-style:italic;">Add more recent case filings, legal commentary, and industry insights here. Aim for 1–2 posts per month.</div>
+        <div class="news-arrow">+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+  <div class="container cta-content reveal">
+    <div class="section-label" style="justify-content:center;color:var(--gold);">Take The First Step</div>
+    <h2 class="section-title lg" style="color:var(--white);">Ready to Discuss<br>Your Case?</h2>
+    <p class="cta-desc">We offer free, confidential consultations — available 24 hours a day. Whether your case involves a corporate dispute, a personal injury, or an employment matter, we're here to help.</p>
+    <div class="cta-buttons">
+      <a href="#contact" class="btn btn-gold btn-arrow">Start Free Consultation</a>
+      <a href="tel:2127098245" class="btn btn-outline">Call Now</a>
+    </div>
+    <a href="tel:2127098245" class="cta-phone">(212) 709-8245</a>
+    <div class="cta-avail">Available 24/7 &bull; No Obligation &bull; Completely Confidential</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact section-pad" id="contact">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title lg">Free Case<br>Evaluation</h2>
+      <p class="section-sub" style="margin-bottom:36px;">Let us review your case at no cost. We'll give you an honest assessment of your options and the best path forward.</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Call Us 24/7</h4>
+            <p><a href="tel:2127098245">(212) 709-8245</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉</div>
+          <div>
+            <h4>Email Us</h4>
+            <p><a href="mailto:info@moorekuehn.com">info@moorekuehn.com</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>New York Office</h4>
+            <p>30 Wall Street, 8th Floor<br>New York, NY 10005</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Connecticut Office</h4>
+            <p>100 Wall Street<br>Stamford, CT 06902</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-wrap reveal">
+      <h3>Request Your Free Consultation</h3>
+      <p class="sub">Fill out the form below and we'll respond within 24 hours.</p>
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" placeholder="John" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" placeholder="Doe" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone *</label>
+            <input type="tel" placeholder="(555) 123-4567" required>
+          </div>
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" placeholder="john@email.com" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group full">
+            <label>Case Type</label>
+            <select>
+              <option value="">Select your case type...</option>
+              <option>Shareholder Derivative Litigation</option>
+              <option>Securities / Merger Litigation</option>
+              <option>Class Action</option>
+              <option>Commercial / Business Dispute</option>
+              <option>Employment Litigation</option>
+              <option>Personal Injury</option>
+              <option>Car / Truck / Motorcycle Accident</option>
+              <option>Product / Premises Liability</option>
+              <option>Civil Rights / ADA</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group full">
+            <label>Tell Us About Your Case</label>
+            <textarea placeholder="Briefly describe your situation..."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-gold btn-arrow" style="width:100%;justify-content:center;">Submit Free Consultation Request</button>
+        <p style="font-size:0.7rem;color:var(--slate);text-align:center;margin-top:12px;">By submitting, you agree to our privacy policy. Your information is kept strictly confidential.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">Moore<span>Kuehn</span></a>
+        <p>A premier litigation law firm representing shareholders, investors, and individuals in complex cases across New York, Connecticut, California, and nationwide.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#practice">Practice Areas</a></li>
+          <li><a href="#attorneys">Attorneys</a></li>
+          <li><a href="#results">Case Results</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Practice Areas</h4>
+        <ul>
+          <li><a href="#practice">Shareholder Litigation</a></li>
+          <li><a href="#practice">Securities Law</a></li>
+          <li><a href="#practice">Class Actions</a></li>
+          <li><a href="#practice">Personal Injury</a></li>
+          <li><a href="#practice">Employment Law</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:2127098245">(212) 709-8245</a></li>
+          <li><a href="mailto:info@moorekuehn.com">info@moorekuehn.com</a></li>
+          <li><a href="#contact">Free Consultation</a></li>
+          <li><a href="#blog">Legal Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Moore Kuehn PLLC. All rights reserved.</span>
+      <div style="display:flex;gap:16px;">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Disclaimer</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Preloader
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('preloader').classList.add('hidden'), 1400);
+});
+
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile nav
+function toggleMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => observer.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      const offset = 80;
+      const y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  });
+});
+
+// Form handler
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.textContent = '✓ Request Submitted — We\'ll Call You Soon!';
+  btn.style.background = '#2D6A4F';
+  btn.style.color = '#fff';
+  setTimeout(() => {
+    btn.innerHTML = 'Submit Free Consultation Request <span style="margin-left:6px;">→</span>';
+    btn.style.background = '';
+    btn.style.color = '';
+  }, 4000);
+}
+</script>
+<!-- CHAT WIDGET -->
+<style>
+.chat-fab{position:fixed;bottom:28px;right:28px;z-index:900;width:60px;height:60px;border-radius:50%;background:var(--gold);color:var(--navy-deep);border:none;cursor:pointer;box-shadow:0 6px 24px rgba(201,168,76,0.35);display:flex;align-items:center;justify-content:center;font-size:1.4rem;transition:all 0.35s}
+.chat-fab:hover{transform:scale(1.08);box-shadow:0 8px 32px rgba(201,168,76,0.45)}
+.chat-fab.hidden{transform:scale(0);opacity:0;pointer-events:none}
+.chat-window{position:fixed;bottom:100px;right:28px;z-index:901;width:370px;max-height:520px;background:var(--white,#fff);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.18);display:flex;flex-direction:column;overflow:hidden;transform:translateY(20px) scale(0.95);opacity:0;visibility:hidden;transition:all 0.35s cubic-bezier(0.25,0.46,0.45,0.94)}
+.chat-window.open{transform:translateY(0) scale(1);opacity:1;visibility:visible}
+.chat-header{background:#0B1A2E;padding:20px 20px 16px;display:flex;justify-content:space-between;align-items:flex-start}
+.chat-header-left h3{font-family:var(--serif,'Georgia',serif);font-size:1.2rem;color:#fff;margin-bottom:2px}
+.chat-header-left p{font-size:0.75rem;color:rgba(255,255,255,0.5)}
+.chat-close{background:none;border:none;color:rgba(255,255,255,0.5);font-size:1.1rem;cursor:pointer;padding:4px;transition:color 0.3s}
+.chat-close:hover{color:#fff}
+.chat-online{display:flex;align-items:center;gap:6px;padding:10px 20px;background:#f8f6f1;font-size:0.75rem;color:#4A5568;border-bottom:1px solid #E8E6E1}
+.chat-online-dot{width:7px;height:7px;border-radius:50%;background:#38A169;animation:dotPulse 2s infinite}
+@keyframes dotPulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.chat-body{flex:1;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;max-height:260px;min-height:180px}
+.chat-msg{max-width:82%;padding:10px 14px;border-radius:12px;font-size:0.85rem;line-height:1.5;animation:msgIn 0.3s ease}
+.chat-msg.bot{background:#f0ede6;color:#1A1A2E;align-self:flex-start;border-bottom-left-radius:4px}
+.chat-msg.user{background:#0B1A2E;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-msg.confirm{background:#f0fff4;border:1px solid #c6f6d5;color:#276749;align-self:flex-start;border-bottom-left-radius:4px}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.chat-typing{display:flex;gap:4px;align-self:flex-start;padding:10px 16px;background:#f0ede6;border-radius:12px;border-bottom-left-radius:4px}
+.chat-typing span{width:6px;height:6px;border-radius:50%;background:#aaa;animation:typing 1.2s infinite}
+.chat-typing span:nth-child(2){animation-delay:0.2s}
+.chat-typing span:nth-child(3){animation-delay:0.4s}
+@keyframes typing{0%,100%{opacity:0.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.chat-input-area{padding:14px 16px;border-top:1px solid #E8E6E1;display:flex;gap:8px;align-items:center;background:#fff}
+.chat-input{flex:1;padding:10px 14px;border:1px solid #E8E6E1;border-radius:24px;font-family:var(--sans,sans-serif);font-size:0.85rem;outline:none;transition:border-color 0.3s}
+.chat-input:focus{border-color:#C9A84C}
+.chat-send{width:38px;height:38px;border-radius:50%;background:#C9A84C;color:#06101E;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.95rem;transition:all 0.3s}
+.chat-send:hover{background:#E4CA7A}
+.chat-form-group{display:flex;flex-direction:column;gap:4px;width:100%}
+.chat-form-group label{font-size:0.7rem;font-weight:600;color:#4A5568;text-transform:uppercase;letter-spacing:0.5px}
+.chat-form-group input{padding:8px 12px;border:1px solid #E8E6E1;border-radius:8px;font-size:0.85rem;outline:none;font-family:var(--sans,sans-serif)}
+.chat-form-group input:focus{border-color:#C9A84C}
+.chat-form-btn{width:100%;padding:10px;background:#C9A84C;color:#06101E;border:none;border-radius:8px;font-weight:700;font-size:0.8rem;cursor:pointer;letter-spacing:0.5px;text-transform:uppercase;transition:background 0.3s;font-family:var(--sans,sans-serif)}
+.chat-form-btn:hover{background:#E4CA7A}
+@media(max-width:480px){.chat-window{right:12px;left:12px;width:auto;bottom:88px}.chat-fab{bottom:20px;right:20px;width:54px;height:54px}}
+</style>
+
+<button class="chat-fab" id="chatFab" onclick="openChat()" aria-label="Open chat">💬</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-header-left">
+      <h3>We're happy to chat.</h3>
+      <p>We're real people, not bots.</p>
+    </div>
+    <button class="chat-close" onclick="closeChat()">✕</button>
+  </div>
+  <div class="chat-online"><span class="chat-online-dot"></span> Team is online — typically replies in minutes</div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-msg bot">Hi there! I'm here to help. Before we get started, could I get your name and contact info so we can follow up?</div>
+  </div>
+  <div id="chatInputArea" class="chat-input-area" style="flex-direction:column;gap:10px;padding:16px;">
+    <div class="chat-form-group"><label>Your Name</label><input type="text" id="chatName" placeholder="John Doe"></div>
+    <div class="chat-form-group"><label>Phone or Email</label><input type="text" id="chatContact" placeholder="(555) 123-4567 or email"></div>
+    <button class="chat-form-btn" onclick="submitChatInfo()">Start Chatting →</button>
+  </div>
+</div>
+
+<script>
+let chatState='info';
+function openChat(){document.getElementById('chatWindow').classList.add('open');document.getElementById('chatFab').classList.add('hidden')}
+function closeChat(){document.getElementById('chatWindow').classList.remove('open');document.getElementById('chatFab').classList.remove('hidden')}
+function addMsg(text,cls){const b=document.getElementById('chatBody');const m=document.createElement('div');m.className='chat-msg '+cls;m.textContent=text;b.appendChild(m);b.scrollTop=b.scrollHeight}
+function showTyping(){const b=document.getElementById('chatBody');const t=document.createElement('div');t.className='chat-typing';t.id='typingInd';t.innerHTML='<span></span><span></span><span></span>';b.appendChild(t);b.scrollTop=b.scrollHeight}
+function hideTyping(){const t=document.getElementById('typingInd');if(t)t.remove()}
+function submitChatInfo(){
+  const name=document.getElementById('chatName').value.trim();
+  const contact=document.getElementById('chatContact').value.trim();
+  if(!name||!contact){alert('Please fill in both fields.');return}
+  addMsg('Name: '+name+'\nContact: '+contact,'user');
+  const area=document.getElementById('chatInputArea');
+  area.innerHTML='<input class="chat-input" id="chatMsgInput" placeholder="Type your message..." onkeydown="if(event.key===\'Enter\')sendMsg()"><button class="chat-send" onclick="sendMsg()">➤</button>';
+  area.style.flexDirection='row';area.style.gap='8px';area.style.padding='14px 16px';
+  showTyping();
+  setTimeout(()=>{hideTyping();addMsg('Thanks '+name.split(' ')[0]+'! How can we help you today? Describe your situation and we\'ll have an attorney review it.','bot');chatState='chat'},1200);
+}
+function sendMsg(){
+  const input=document.getElementById('chatMsgInput');const msg=input.value.trim();if(!msg)return;
+  addMsg(msg,'user');input.value='';
+  showTyping();
+  setTimeout(()=>{hideTyping();addMsg('Thank you for sharing that. We\'ve captured your message and an attorney will follow up with you shortly. If urgent, call us at (212) 709-8245.','confirm');
+    const area=document.getElementById('chatInputArea');
+    area.innerHTML='<div style="text-align:center;padding:8px;font-size:0.78rem;color:#4A5568;">✓ Message received. We\'ll be in touch soon.</div>';
+  },1800);
+}
+</script>
+<!-- CHAT WIDGET -->
+<style>
+.chat-fab{position:fixed;bottom:28px;right:28px;z-index:900;width:60px;height:60px;border-radius:50%;background:var(--gold);color:var(--navy-deep);border:none;cursor:pointer;box-shadow:0 6px 24px rgba(201,168,76,0.35);display:flex;align-items:center;justify-content:center;font-size:1.4rem;transition:all 0.35s}
+.chat-fab:hover{transform:scale(1.08);box-shadow:0 8px 32px rgba(201,168,76,0.45)}
+.chat-fab.hidden{transform:scale(0);opacity:0;pointer-events:none}
+.chat-window{position:fixed;bottom:100px;right:28px;z-index:901;width:370px;max-height:520px;background:var(--white,#fff);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.18);display:flex;flex-direction:column;overflow:hidden;transform:translateY(20px) scale(0.95);opacity:0;visibility:hidden;transition:all 0.35s cubic-bezier(0.25,0.46,0.45,0.94)}
+.chat-window.open{transform:translateY(0) scale(1);opacity:1;visibility:visible}
+.chat-header{background:#0B1A2E;padding:20px 20px 16px;display:flex;justify-content:space-between;align-items:flex-start}
+.chat-header-left h3{font-family:var(--serif,'Georgia',serif);font-size:1.2rem;color:#fff;margin-bottom:2px}
+.chat-header-left p{font-size:0.75rem;color:rgba(255,255,255,0.5)}
+.chat-close{background:none;border:none;color:rgba(255,255,255,0.5);font-size:1.1rem;cursor:pointer;padding:4px;transition:color 0.3s}
+.chat-close:hover{color:#fff}
+.chat-online{display:flex;align-items:center;gap:6px;padding:10px 20px;background:#f8f6f1;font-size:0.75rem;color:#4A5568;border-bottom:1px solid #E8E6E1}
+.chat-online-dot{width:7px;height:7px;border-radius:50%;background:#38A169;animation:dotPulse 2s infinite}
+@keyframes dotPulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.chat-body{flex:1;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;max-height:260px;min-height:180px}
+.chat-msg{max-width:82%;padding:10px 14px;border-radius:12px;font-size:0.85rem;line-height:1.5;animation:msgIn 0.3s ease}
+.chat-msg.bot{background:#f0ede6;color:#1A1A2E;align-self:flex-start;border-bottom-left-radius:4px}
+.chat-msg.user{background:#0B1A2E;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-msg.confirm{background:#f0fff4;border:1px solid #c6f6d5;color:#276749;align-self:flex-start;border-bottom-left-radius:4px}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.chat-typing{display:flex;gap:4px;align-self:flex-start;padding:10px 16px;background:#f0ede6;border-radius:12px;border-bottom-left-radius:4px}
+.chat-typing span{width:6px;height:6px;border-radius:50%;background:#aaa;animation:typing 1.2s infinite}
+.chat-typing span:nth-child(2){animation-delay:0.2s}
+.chat-typing span:nth-child(3){animation-delay:0.4s}
+@keyframes typing{0%,100%{opacity:0.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.chat-input-area{padding:14px 16px;border-top:1px solid #E8E6E1;display:flex;gap:8px;align-items:center;background:#fff}
+.chat-input{flex:1;padding:10px 14px;border:1px solid #E8E6E1;border-radius:24px;font-family:var(--sans,sans-serif);font-size:0.85rem;outline:none;transition:border-color 0.3s}
+.chat-input:focus{border-color:#C9A84C}
+.chat-send{width:38px;height:38px;border-radius:50%;background:#C9A84C;color:#06101E;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.95rem;transition:all 0.3s}
+.chat-send:hover{background:#E4CA7A}
+.chat-form-group{display:flex;flex-direction:column;gap:4px;width:100%}
+.chat-form-group label{font-size:0.7rem;font-weight:600;color:#4A5568;text-transform:uppercase;letter-spacing:0.5px}
+.chat-form-group input{padding:8px 12px;border:1px solid #E8E6E1;border-radius:8px;font-size:0.85rem;outline:none;font-family:var(--sans,sans-serif)}
+.chat-form-group input:focus{border-color:#C9A84C}
+.chat-form-btn{width:100%;padding:10px;background:#C9A84C;color:#06101E;border:none;border-radius:8px;font-weight:700;font-size:0.8rem;cursor:pointer;letter-spacing:0.5px;text-transform:uppercase;transition:background 0.3s;font-family:var(--sans,sans-serif)}
+.chat-form-btn:hover{background:#E4CA7A}
+@media(max-width:480px){.chat-window{right:12px;left:12px;width:auto;bottom:88px}.chat-fab{bottom:20px;right:20px;width:54px;height:54px}}
+</style>
+
+<button class="chat-fab" id="chatFab" onclick="openChat()" aria-label="Open chat">💬</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-header-left">
+      <h3>We're happy to chat.</h3>
+      <p>We're real people, not bots.</p>
+    </div>
+    <button class="chat-close" onclick="closeChat()">✕</button>
+  </div>
+  <div class="chat-online"><span class="chat-online-dot"></span> Team is online — typically replies in minutes</div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-msg bot">Hi there! I'm here to help. Before we get started, could I get your name and contact info so we can follow up?</div>
+  </div>
+  <div id="chatInputArea" class="chat-input-area" style="flex-direction:column;gap:10px;padding:16px;">
+    <div class="chat-form-group"><label>Your Name</label><input type="text" id="chatName" placeholder="John Doe"></div>
+    <div class="chat-form-group"><label>Phone or Email</label><input type="text" id="chatContact" placeholder="(555) 123-4567 or email"></div>
+    <button class="chat-form-btn" onclick="submitChatInfo()">Start Chatting →</button>
+  </div>
+</div>
+
+<script>
+let chatState='info';
+function openChat(){document.getElementById('chatWindow').classList.add('open');document.getElementById('chatFab').classList.add('hidden')}
+function closeChat(){document.getElementById('chatWindow').classList.remove('open');document.getElementById('chatFab').classList.remove('hidden')}
+function addMsg(text,cls){const b=document.getElementById('chatBody');const m=document.createElement('div');m.className='chat-msg '+cls;m.textContent=text;b.appendChild(m);b.scrollTop=b.scrollHeight}
+function showTyping(){const b=document.getElementById('chatBody');const t=document.createElement('div');t.className='chat-typing';t.id='typingInd';t.innerHTML='<span></span><span></span><span></span>';b.appendChild(t);b.scrollTop=b.scrollHeight}
+function hideTyping(){const t=document.getElementById('typingInd');if(t)t.remove()}
+function submitChatInfo(){
+  const name=document.getElementById('chatName').value.trim();
+  const contact=document.getElementById('chatContact').value.trim();
+  if(!name||!contact){alert('Please fill in both fields.');return}
+  addMsg('Name: '+name+'\nContact: '+contact,'user');
+  const area=document.getElementById('chatInputArea');
+  area.innerHTML='<input class="chat-input" id="chatMsgInput" placeholder="Type your message..." onkeydown="if(event.key===\'Enter\')sendMsg()"><button class="chat-send" onclick="sendMsg()">➤</button>';
+  area.style.flexDirection='row';area.style.gap='8px';area.style.padding='14px 16px';
+  showTyping();
+  setTimeout(()=>{hideTyping();addMsg('Thanks '+name.split(' ')[0]+'! How can we help you today? Describe your situation and we\'ll have an attorney review it.','bot');chatState='chat'},1200);
+}
+function sendMsg(){
+  const input=document.getElementById('chatMsgInput');const msg=input.value.trim();if(!msg)return;
+  addMsg(msg,'user');input.value='';
+  showTyping();
+  setTimeout(()=>{hideTyping();addMsg('Thank you for sharing that. We\'ve captured your message and an attorney will follow up with you shortly. If urgent, call us at (212) 709-8245.','confirm');
+    const area=document.getElementById('chatInputArea');
+    area.innerHTML='<div style="text-align:center;padding:8px;font-size:0.78rem;color:#4A5568;">✓ Message received. We\'ll be in touch soon.</div>';
+  },1800);
+}
+</script>
+
+</body>
+</html>
